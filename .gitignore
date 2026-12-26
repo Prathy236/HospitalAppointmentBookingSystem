@@ -1,6 +1,30 @@
+
+# Java
 bin/
 *.class
+
+# Maven
+target/
+backend/target/
+
+# IDE
 .settings/
 .project
 .classpath
 .vscode/
+.idea/
+
+# Secrets
+.env
+.env.*
+application-secret.properties
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+
+# Local error logs
+/backend/error-log.txt
+/backend/error.txt
+/backend/startup-error.txt

@@ -1,0 +1,534 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CityCare Hospital</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f2f7fc;
+    color: #243447;
+}
+
+header {
+    background: #087e8b;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+nav {
+    background: #05636d;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 8px;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 900px;
+    margin: 25px auto;
+    padding: 15px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 22px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px #00000012;
+}
+
+h2 {
+    color: #087e8b;
+    margin-bottom: 18px;
+}
+
+.doctor {
+    padding: 15px;
+    background: #eef8fa;
+    margin: 10px 0;
+    border-radius: 6px;
+}
+
+label {
+    display: block;
+    margin-top: 13px;
+    font-weight: bold;
+}
+
+input, select {
+    width: 100%;
+    padding: 11px;
+    margin-top: 6px;
+    border: 1px solid #ccd5df;
+    border-radius: 5px;
+}
+
+button {
+    background: #087e8b;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    margin-top: 15px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #05636d;
+}
+
+.cancel-button {
+    background: #c0392b;
+    margin-left: 8px;
+}
+
+.message {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.appointment {
+    background: #eef8fa;
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 7px;
+    line-height: 1.8;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #05636d;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>CityCare Hospital</h1>
+    <p>Your Health, Our Priority</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#doctors">Doctors</a>
+    <a href="#registration">Registration</a>
+    <a href="#booking">Book Appointment</a>
+    <a href="#appointments">Appointments</a>
+</nav>
+
+<div class="container">
+
+<section class="card" id="home">
+    <h2>Welcome to CityCare Hospital</h2>
+    <p>Register as a patient and book appointments with our experienced doctors.</p>
+</section>
+
+<section class="card" id="doctors">
+    <h2>Our Doctors</h2>
+
+    <div class="doctor">
+        <strong>Dr. Arun</strong>
+        <p>Cardiologist</p>
+    </div>
+
+    <div class="doctor">
+        <strong>Dr. Priya</strong>
+        <p>Dermatologist</p>
+    </div>
+
+    <div class="doctor">
+        <strong>Dr. Ravi</strong>
+        <p>Neurologist</p>
+    </div>
+</section>
+
+<section class="card" id="registration">
+    <h2>Patient Registration</h2>
+
+    <form id="registrationForm">
+
+        <label>Patient Name</label>
+        <input type="text" id="regName" required>
+
+        <label>Age</label>
+        <input type="number" id="regAge" min="1" max="120" required>
+
+        <label>Gender</label>
+        <select id="regGender" required>
+            <option value="">Select Gender</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+        </select>
+
+        <label>Phone Number</label>
+        <input type="tel" id="regPhone" pattern="[0-9]{10}" maxlength="10" required>
+
+        <label>Email</label>
+        <input type="email" id="regEmail" required>
+
+        <label>Password</label>
+        <input type="password" id="regPassword" minlength="8" required>
+
+        <button type="submit">Register Patient</button>
+    </form>
+
+    <p class="message" id="registrationMessage"></p>
+</section>
+
+<section class="card" id="booking">
+    <h2>Book an Appointment</h2>
+
+    <form id="bookingForm">
+
+        <label>Patient ID</label>
+        <input type="number" id="patientId" min="1" required>
+
+        <label>Patient Name</label>
+        <input type="text" id="patientName" required>
+
+        <label>Age</label>
+        <input type="number" id="age" min="1" max="120" required>
+
+        <label>Gender</label>
+        <select id="gender" required>
+            <option value="">Select Gender</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+        </select>
+
+        <label>Phone Number</label>
+        <input type="tel" id="phone" pattern="[0-9]{10}" maxlength="10" required>
+
+        <label>Select Doctor</label>
+        <select id="doctor" required>
+            <option value="">Select Doctor</option>
+            <option value="1">Dr. Arun - Cardiologist</option>
+            <option value="2">Dr. Priya - Dermatologist</option>
+            <option value="3">Dr. Ravi - Neurologist</option>
+        </select>
+
+        <label>Appointment Date</label>
+        <input type="date" id="date" required>
+
+        <label>Appointment Time</label>
+        <input type="time" id="time" required>
+
+        <button type="submit">Book Appointment</button>
+    </form>
+
+    <p class="message" id="message"></p>
+</section>
+
+<section class="card" id="appointments">
+
+    <h2>Manage Appointments</h2>
+
+    <button type="button" id="viewAllButton">
+        View All Appointments
+    </button>
+
+    <h3 style="margin-top:25px;">Search by Patient ID</h3>
+
+    <form id="searchForm">
+        <label>Enter Patient ID</label>
+        <input type="number" id="searchPatientId" min="1" required>
+        <button type="submit">Search Appointments</button>
+    </form>
+
+    <h3 style="margin-top:25px;">Cancel Appointment</h3>
+
+    <form id="cancelForm">
+        <label>Enter Appointment ID</label>
+        <input type="number" id="cancelAppointmentId" min="1" required>
+        <button type="submit" class="cancel-button">
+            Cancel Appointment
+        </button>
+    </form>
+
+    <p class="message" id="manageMessage"></p>
+
+    <h3 style="margin-top:25px;">Appointment Details</h3>
+    <div id="appointmentList">
+        <p>No appointments loaded. Click View All Appointments.</p>
+    </div>
+
+</section>
+
+</div>
+
+<footer>
+    <p>© 2026 CityCare Hospital | Hospital Appointment Booking System</p>
+</footer>
+
+<script>
+
+// PATIENT REGISTRATION
+
+document.getElementById("registrationForm")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const patient = {
+        patientName: document.getElementById("regName").value.trim(),
+        age: Number(document.getElementById("regAge").value),
+        gender: document.getElementById("regGender").value,
+        phoneNumber: document.getElementById("regPhone").value.trim(),
+        email: document.getElementById("regEmail").value.trim(),
+        password: document.getElementById("regPassword").value
+    };
+
+    const message = document.getElementById("registrationMessage");
+    message.textContent = "Registering patient...";
+
+    try {
+        const response = await fetch("/api/patients/register", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify(patient)
+        });
+
+        if (!response.ok) {
+            throw new Error("Registration failed");
+        }
+
+        const result = await response.json();
+
+        message.textContent =
+            "Registration successful! Patient ID: " + result.patientId;
+
+        document.getElementById("patientId").value = result.patientId;
+        document.getElementById("patientName").value = result.patientName;
+        document.getElementById("age").value = result.age;
+        document.getElementById("gender").value = result.gender;
+        document.getElementById("phone").value = result.phoneNumber;
+
+        document.getElementById("registrationForm").reset();
+
+    } catch (error) {
+        message.textContent = "Registration failed. Check backend.";
+        console.error(error);
+    }
+});
+
+
+// BOOK APPOINTMENT
+
+document.getElementById("bookingForm")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const doctorSelect = document.getElementById("doctor");
+
+    const appointment = {
+        patientId: Number(document.getElementById("patientId").value),
+        patientName: document.getElementById("patientName").value,
+        doctorId: Number(doctorSelect.value),
+        doctorName: doctorSelect.selectedOptions[0].text,
+        appointmentDate: document.getElementById("date").value,
+        appointmentTime: document.getElementById("time").value
+    };
+
+    const message = document.getElementById("message");
+    message.textContent = "Booking appointment...";
+
+    try {
+        const response = await fetch("/api/appointments/book", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify(appointment)
+        });
+
+        if (!response.ok) {
+            throw new Error("Booking failed");
+        }
+
+        const result = await response.json();
+
+        message.textContent =
+            "Appointment booked successfully! Appointment ID: " +
+            result.appointmentId;
+
+        document.getElementById("bookingForm").reset();
+
+        loadAllAppointments();
+
+    } catch (error) {
+        message.textContent = "Appointment booking failed.";
+        console.error(error);
+    }
+});
+
+
+// DISPLAY APPOINTMENTS
+
+function displayAppointments(appointments) {
+
+    const container = document.getElementById("appointmentList");
+    container.replaceChildren();
+
+    if (!appointments || appointments.length === 0) {
+        container.textContent = "No appointments found.";
+        return;
+    }
+
+    appointments.forEach(function(a) {
+
+        const card = document.createElement("div");
+        card.className = "appointment";
+
+        const details = [
+            "Appointment ID: " + a.appointmentId,
+            "Patient ID: " + a.patientId,
+            "Patient Name: " + a.patientName,
+            "Doctor: " + a.doctorName,
+            "Date: " + a.appointmentDate,
+            "Time: " + a.appointmentTime,
+            "Status: " + (a.status || "BOOKED")
+        ];
+
+        details.forEach(function(detail) {
+            const line = document.createElement("div");
+            line.textContent = detail;
+            card.appendChild(line);
+        });
+
+        container.appendChild(card);
+    });
+}
+
+
+// VIEW ALL APPOINTMENTS
+
+async function loadAllAppointments() {
+
+    const message = document.getElementById("manageMessage");
+    message.textContent = "Loading appointments...";
+
+    try {
+        const response = await fetch("/api/appointments");
+
+        if (!response.ok) {
+            throw new Error("Unable to load appointments");
+        }
+
+        const appointments = await response.json();
+
+        displayAppointments(appointments);
+        message.textContent = "Appointments loaded successfully.";
+
+    } catch (error) {
+        message.textContent = "Unable to load appointments.";
+        console.error(error);
+    }
+}
+
+document.getElementById("viewAllButton")
+.addEventListener("click", loadAllAppointments);
+
+
+// SEARCH BY PATIENT ID
+
+document.getElementById("searchForm")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const patientId =
+        document.getElementById("searchPatientId").value;
+
+    const message = document.getElementById("manageMessage");
+    message.textContent = "Searching appointments...";
+
+    try {
+        const response = await fetch(
+            "/api/appointments/patient/" + encodeURIComponent(patientId)
+        );
+
+        if (!response.ok) {
+            throw new Error("Search failed");
+        }
+
+        const appointments = await response.json();
+
+        displayAppointments(appointments);
+        message.textContent = "Search completed.";
+
+    } catch (error) {
+        message.textContent = "Unable to search appointments.";
+        console.error(error);
+    }
+});
+
+
+// CANCEL APPOINTMENT
+
+document.getElementById("cancelForm")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const appointmentId =
+        document.getElementById("cancelAppointmentId").value;
+
+    const confirmed = confirm(
+        "Are you sure you want to cancel appointment " +
+        appointmentId + "?"
+    );
+
+    if (!confirmed) {
+        return;
+    }
+
+    const message = document.getElementById("manageMessage");
+    message.textContent = "Cancelling appointment...";
+
+    try {
+        const response = await fetch(
+            "/api/appointments/cancel/" +
+            encodeURIComponent(appointmentId),
+            { method: "PUT" }
+        );
+
+        if (!response.ok) {
+            throw new Error("Cancellation failed");
+        }
+
+        const result = await response.text();
+
+        message.textContent = result;
+
+        loadAllAppointments();
+
+    } catch (error) {
+        message.textContent = "Unable to cancel appointment.";
+        console.error(error);
+    }
+});
+
+</script>
+
+</body>
+</html>
