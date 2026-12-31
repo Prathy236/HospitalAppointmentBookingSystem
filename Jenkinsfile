@@ -22,7 +22,7 @@ pipeline {
                     passwordVariable: 'DB_PASSWORD'
                 )]) {
                     dir('backend') {
-                        bat 'mvn test'
+                        bat '"C:\\Apache Maven\\apache-maven-3.10.0\\bin\\mvn.cmd" test'
                     }
                 }
             }
